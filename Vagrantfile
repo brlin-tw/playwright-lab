@@ -36,20 +36,9 @@ Vagrant.configure("2") do |config|
     v.default_nic_type = "virtio"
   end
 
-  config.vm.define "dev" do |dev|
-    dev.vm.hostname = "dev"
-    dev.vm.network "private_network", ip: "192.168.56.11"
-
-    dev.vm.provider :virtualbox do |v|
-      v.name = "#{project_name} - Development environment"
-    end
-
-    dev.vm.provision "shell", inline: "/vagrant/dev-assets/deploy-development-environment.sh"
-  end
-
   config.vm.define "test", autostart: false do |test|
     test.vm.hostname = "test"
-    test.vm.network "private_network", ip: "192.168.56.12"
+    test.vm.network "private_network", ip: "192.168.56.194"
 
     test.vm.provider :virtualbox do |v|
       v.name = "#{project_name} - Testing environment"
