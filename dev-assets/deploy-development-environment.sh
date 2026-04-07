@@ -166,5 +166,19 @@ if ! workaround_git_dubious_ownership_error "${project_dir}"; then
     exit 1
 fi
 
+runtime_dependency_packages=(
+    npm
+)
+if ! check_distro_packages_installed "${runtime_dependency_packages[@]}"; then
+    printf \
+        'Info: Some runtime dependency packages are not installed, installing them...\n'
+    if ! install_distro_packages "${runtime_dependency_packages[@]}"; then
+        printf \
+            'Error: Unable to install the runtime dependency packages.\n' \
+            1>&2
+        exit 1
+    fi
+fi
+
 printf \
     'Info: Operation completed without errors.\n'
