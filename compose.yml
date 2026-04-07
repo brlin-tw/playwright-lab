@@ -18,6 +18,9 @@ services:
       - type: bind
         source: ./
         target: /project
+    ports:
+      # Run `npx playwright show-report --host 0.0.0.0` to view the test report in the browser using http://localhost:9323
+      - "127.0.0.1:9323:9323"
     environment:
       # Pass host proxy settings to the container
       - http_proxy

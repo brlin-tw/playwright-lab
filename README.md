@@ -7,6 +7,23 @@ Lab project for learning how to use Playwright for end-to-end testing.
 
 \#playwright \#lab-projects
 
+## Getting started
+
+Run the following commands to set up the test environment and run the tests:
+
+```bash
+docker compose up -d
+docker compose exec -it test-environment bash --login
+cd /project
+./dev-assets/deploy-test-environment.sh
+```
+
+Note that you need to run the following command instead to view the test report in the browser using <http://localhost:9323>:
+
+```bash
+npx playwright show-report --host 0.0.0.0
+```
+
 ## Licensing
 
 Unless otherwise noted([comment headers](https://reuse.software/spec-3.3/#comment-headers)/[REUSE.toml](https://reuse.software/spec-3.3/#reusetoml)), this product is licensed under [the 3.0 version of the GNU Affero General Public License](https://www.gnu.org/licenses/agpl-3.0.html), or any of its more recent versions of your preference.
